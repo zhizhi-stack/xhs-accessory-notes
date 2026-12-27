@@ -1,0 +1,84 @@
+# 首次使用配置模板
+# 用法：复制本文件为同目录 config.yaml 并按实际填写；config.yaml 不随技能包分发。
+# AI 在 config.yaml 缺失时应通过对话逐项询问并生成。
+
+shop:
+  platform: xiaohongshu-qianfan   # 本期固定：小红书千帆
+  category_scope: "配饰"           # 店铺主营品类说明
+  currency: CNY
+
+supply:
+  source: 1688                     # 本期仅支持 1688
+  mode: dropshipping               # dropshipping 一件代发 / stock 囤货 / affiliate 分销 / self 自有货
+  require_dropship_confirmation: true
+  require_image_license_check: true
+
+selection:
+  categories: [发饰, 耳饰, 项链, 手链, 戒指, 包挂]
+  price_band:
+    min: 10
+    max: 50
+    include_endpoints: true
+  bundle_policy: "多件组合按整单金额计算，不套用单件区间"
+  daily_product_quota: 2
+  daily_note_quota: 1
+  data_freshness_days: 7
+  min_profit_abs: 3                # 单件最低收益（元）
+  min_margin: 0.15                 # 最低毛利率（小数）
+  skip_non_dropship: true
+  skip_out_of_stock: true
+
+scoring:
+  # 候选商品排序权重（缺分不加分）
+  margin_weight: 0.40
+  hot_weight: 0.25
+  trend_weight: 0.20
+  festival_window_days: 21
+  festival_bonus: 15
+  # 笔记选品排序平滑常数与窗口
+  window_days: 7
+  prior_sales: 1
+  prior_clicks: 50
+  saturation_threshold: 200
+  cooldown_days: 14
+  explore_ratio: 0.5               # 冷启动时留给无数据新款的名额比例
+
+notes:
+  topic_count: [5, 6]
+  title_candidates: 3
+  images_per_note: [2, 3]
+  image_plan:
+    main: 1
+    scene: 2
+    detail: 1
+    max_upload: 6
+  allow_ai_generated_fallback: true
+  require_ai_label: true
+  reference_inputs: [text, link, screenshot]  # 支持使用者给文字要求/参考链接/截图
+
+images:
+  source_priority: [supplier_main, user_folder_or_upload, detail_crop, ai_fallback]
+  workspace_dir: ""                # 留空则首次使用时询问，默认文档目录下 xhs-accessory-notes
+  keep_original_color: true
+
+automation:
+  mode: guided                     # guided 人工兜底（默认）/ browser 浏览器自动化（环境支持时）
+  auto_publish: false              # 永远不自动发布；仅保存草稿
+  note_draft_local_warning: true
+
+compliance:
+  # 配饰默认高风险词；有检测凭证的词可在 allowed_with_evidence 中登记
+  banned_without_evidence:
+    - 纯银
+    - 足金
+    - 防过敏
+    - 不过敏
+    - 不掉色
+    - 持久保色
+    - 亲肤
+  uncertain_fact_phrase: "具体材质、尺寸与佩戴说明以商品页为准，敏感情况按商品说明核对。"
+
+data:
+  csv_path: "data/商品.csv"
+  history_path: "data/picked-history.json"
+  source: manual_csv               # manual_csv / platform_export

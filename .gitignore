@@ -1,0 +1,17 @@
+# 使用者私有配置与数据
+config.yaml
+data/
+images/
+downloads/
+*.csv
+!templates/*.csv
+
+# 系统/编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+__MACOSX/
+.vscode/
+.idea/
